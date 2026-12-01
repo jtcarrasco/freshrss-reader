@@ -4,6 +4,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 import "Model.js" as Model
 
 // DankMaterialShell bar widget for the FreshRSS plugin. DMS creates one of
@@ -44,7 +45,7 @@ PluginComponent {
     Row {
       spacing: Theme.spacingXS
       opacity: root.core && root.core.configured ? 1 : 0.5
-      DankIcon {
+      DIcon {
         anchors.verticalCenter: parent.verticalCenter
         name: "rss_feed"
         size: root.iconSize
@@ -63,7 +64,7 @@ PluginComponent {
   verticalBarPill: Component {
     Column {
       spacing: Theme.spacingXXS
-      DankIcon {
+      DIcon {
         anchors.horizontalCenter: parent.horizontalCenter
         name: "rss_feed"
         size: root.iconSize
@@ -157,7 +158,7 @@ PluginComponent {
             Layout.fillWidth: true
             spacing: Theme.spacingS
 
-            DankActionButton {
+            DActionButton {
               visible: root.core.view !== "home" || (root.core.settingsView && root.core.configured)
               iconName: "arrow_back"
               tooltipText: "Back (Esc)"
@@ -184,13 +185,13 @@ PluginComponent {
                 color: Theme.surfaceVariantText
               }
             }
-            DankActionButton {
+            DActionButton {
               visible: root.core.configured
               iconName: "home"
               tooltipText: "Home"
               onClicked: root.core.goHome()
             }
-            DankActionButton {
+            DActionButton {
               id: refreshButton
               visible: root.core.configured && !root.core.settingsView
               iconName: "refresh"
@@ -206,13 +207,13 @@ PluginComponent {
                 onRunningChanged: if (!running) refreshButton.rotation = 0
               }
             }
-            DankActionButton {
+            DActionButton {
               visible: root.core.configured
               iconName: "settings"
               tooltipText: "Settings (,)"
               onClicked: root.core.settingsView = !root.core.settingsView
             }
-            DankActionButton {
+            DActionButton {
               iconName: "close"
               tooltipText: "Close (Esc)"
               onClicked: pop.closePopout && pop.closePopout()
@@ -242,9 +243,9 @@ PluginComponent {
               color: Theme.surfaceVariantText
               font.pixelSize: Theme.fontSizeSmall
             }
-            DankTextField { id: urlField; Layout.fillWidth: true; placeholderText: "Server URL, e.g. https://rss.example.com"; text: root.core.serverUrl }
-            DankTextField { id: userField; Layout.fillWidth: true; placeholderText: "Username"; text: root.core.username }
-            DankTextField { id: passField; Layout.fillWidth: true; placeholderText: "API password"; echoMode: TextInput.Password; showPasswordToggle: true }
+            DTextField { id: urlField; Layout.fillWidth: true; placeholderText: "Server URL, e.g. https://rss.example.com"; text: root.core.serverUrl }
+            DTextField { id: userField; Layout.fillWidth: true; placeholderText: "Username"; text: root.core.username }
+            DTextField { id: passField; Layout.fillWidth: true; placeholderText: "API password"; echoMode: TextInput.Password; showPasswordToggle: true }
             Connections { target: root.core; function onLoginSucceeded() { passField.text = "" } }
 
             StyledText {
@@ -255,12 +256,12 @@ PluginComponent {
               color: Theme.error
               font.pixelSize: Theme.fontSizeSmall
             }
-            DankButton {
+            DButton {
               text: root.core.setupBusy ? "Connecting..." : "Connect"
               iconName: "login"
               onClicked: root.core.login(urlField.text.trim(), userField.text.trim(), passField.text)
             }
-            DankButton {
+            DButton {
               visible: root.core.configured
               Layout.topMargin: Theme.spacingS
               text: root.core.confirmDisconnect ? "Click again to disconnect" : "Disconnect"
@@ -343,7 +344,7 @@ PluginComponent {
           }
 
           // ---- Home: streams + categories ---------------------------------------
-          DankListView {
+          DListView {
             id: homeList
             visible: !root.core.settingsView && root.core.view === "home"
             Layout.fillWidth: true
@@ -366,7 +367,7 @@ PluginComponent {
             visible: !root.core.settingsView && root.core.view === "items"
             Layout.fillWidth: true
             spacing: Theme.spacingS
-            DankButtonGroup {
+            DButtonGroup {
               model: ["Unread", "All"]
               currentIndex: root.core.unreadOnly ? 0 : 1
               onSelectionChanged: function(index, selected) {
@@ -376,7 +377,7 @@ PluginComponent {
               }
             }
             Item { Layout.fillWidth: true }
-            DankButton {
+            DButton {
               visible: root.core.stream !== null && root.core.stream.id !== root.core.starredStream
               text: root.core.confirmMarkAll ? "Confirm" : "Mark all read"
               iconName: "done_all"
@@ -395,7 +396,7 @@ PluginComponent {
             color: Theme.surfaceVariantText
           }
 
-          DankListView {
+          DListView {
             id: itemList
             visible: !root.core.settingsView && root.core.view === "items"
             Layout.fillWidth: true
@@ -457,8 +458,8 @@ PluginComponent {
             }
             RowLayout {
               spacing: Theme.spacingS
-              DankButton { text: "Open in browser (Space)"; iconName: "open_in_new"; buttonHeight: root.smallButtonHeight; onClicked: root.core.openInBrowser(root.core.cursor) }
-              DankButton {
+              DButton { text: "Open in browser (Space)"; iconName: "open_in_new"; buttonHeight: root.smallButtonHeight; onClicked: root.core.openInBrowser(root.core.cursor) }
+              DButton {
                 text: root.core.article && root.core.article.starred ? "Unstar (f)" : "Star (f)"
                 iconName: "star"
                 buttonHeight: root.smallButtonHeight
@@ -466,7 +467,7 @@ PluginComponent {
                 textColor: Theme.surfaceText
                 onClicked: root.core.toggleStar(root.core.cursor)
               }
-              DankButton {
+              DButton {
                 text: root.core.article && root.core.article.read ? "Mark unread (r)" : "Mark read (r)"
                 iconName: "mark_email_read"
                 buttonHeight: root.smallButtonHeight
@@ -541,7 +542,7 @@ PluginComponent {
       color: Theme.primary
     }
 
-    DankIcon {
+    DIcon {
       id: glyph
       visible: row.icon !== ""
       anchors.left: parent.left
@@ -599,7 +600,7 @@ PluginComponent {
       }
     }
 
-    DankIcon {
+    DIcon {
       id: starMark
       visible: row.starred
       anchors.right: badgePill.visible ? badgePill.left : parent.right
@@ -668,7 +669,7 @@ PluginComponent {
       }
     }
 
-    DankTooltipV2 {
+    DTooltipV2 {
       id: tip
     }
     Timer {
